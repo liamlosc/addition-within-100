@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>100以內的進位加法</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <div class="app-bg" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <!-- ==================== 1. 首頁 ==================== -->
+    <section id="screen-start" class="screen is-active" aria-labelledby="start-title">
+      <div class="card hero-card">
+        <div class="hero-illustration" aria-hidden="true">
+          <!-- 原創方塊風格插圖：積木小幫手與十位／個位數粒 -->
+          <svg viewBox="0 0 320 150" class="block-svg" role="img" aria-label="方塊積木角色與數粒插圖">
+            <!-- 背景格線裝飾方塊 -->
+            <rect x="16" y="20" width="22" height="22" rx="4" fill="#dbeafe" stroke="#60a5fa" stroke-width="3"/>
+            <rect x="282" y="18" width="20" height="20" rx="4" fill="#ffedd5" stroke="#fb923c" stroke-width="3"/>
+            <rect x="270" y="106" width="24" height="24" rx="4" fill="#dcfce7" stroke="#4ade80" stroke-width="3"/>
+
+            <!-- 左側：十位積木條（綠色方塊疊成） -->
+            <g transform="translate(46, 26)">
+              <rect x="0" y="0" width="26" height="96" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="3"/>
+              <line x1="2" y1="24" x2="24" y2="24" stroke="#bbf7d0" stroke-width="2"/>
+              <line x1="2" y1="48" x2="24" y2="48" stroke="#bbf7d0" stroke-width="2"/>
+              <line x1="2" y1="72" x2="24" y2="72" stroke="#bbf7d0" stroke-width="2"/>
+              <text x="13" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="#14532d">十位</text>
+            </g>
+
+            <!-- 中央：原創方塊積木小精靈 -->
+            <g transform="translate(114, 18)">
+              <!-- 天線方塊 -->
+              <rect x="40" y="0" width="12" height="12" rx="3" fill="#facc15" stroke="#1e293b" stroke-width="3"/>
+              <rect x="44" y="12" width="4" height="10" fill="#1e293b"/>
+              <!-- 身體主方塊 -->
+              <rect x="10" y="22" width="72" height="72" rx="12" fill="#38bdf8" stroke="#0f172a" stroke-width="4"/>
+              <!-- 方塊高光 -->
+              <rect x="18" y="29" width="14" height="8" rx="3" fill="#bae6fd"/>
+              <!-- 眼睛（方塊風格） -->
+              <rect x="25" y="44" width="12" height="14" rx="3" fill="#0f172a"/>
+              <rect x="55" y="44" width="12" height="14" rx="3" fill="#0f172a"/>
+              <rect x="28" y="47" width="4" height="4" fill="#ffffff"/>
+              <rect x="58" y="47" width="4" height="4" fill="#ffffff"/>
+              <!-- 笑臉與腮紅 -->
+              <rect x="18" y="61" width="10" height="6" rx="2" fill="#fda4af"/>
+              <rect x="64" y="61" width="10" height="6" rx="2" fill="#fda4af"/>
+              <path d="M36 67 H56 V73 H36 Z" fill="#0f172a"/>
+              <!-- 小腳 -->
+              <rect x="22" y="94" width="18" height="12" rx="4" fill="#1d4ed8" stroke="#0f172a" stroke-width="3"/>
+              <rect x="52" y="94" width="18" height="12" rx="4" fill="#1d4ed8" stroke="#0f172a" stroke-width="3"/>
+              <!-- 加號徽章 -->
+              <rect x="74" y="72" width="26" height="26" rx="6" fill="#facc15" stroke="#0f172a" stroke-width="3"/>
+              <path d="M87 78 V92 M80 85 H94" stroke="#0f172a" stroke-width="4" stroke-linecap="square"/>
+            </g>
+
+            <!-- 右側：個位數粒（黃色單粒方塊） -->
+            <g transform="translate(232, 46)">
+              <rect x="0" y="0" width="24" height="24" rx="5" fill="#fde047" stroke="#854d0e" stroke-width="3"/>
+              <rect x="28" y="0" width="24" height="24" rx="5" fill="#fde047" stroke="#854d0e" stroke-width="3"/>
+              <rect x="0" y="28" width="24" height="24" rx="5" fill="#facc15" stroke="#854d0e" stroke-width="3"/>
+              <rect x="28" y="28" width="24" height="24" rx="5" fill="#facc15" stroke="#854d0e" stroke-width="3"/>
+              <text x="26" y="74" text-anchor="middle" font-size="13" font-weight="800" fill="#854d0e">個位</text>
+            </g>
+          </svg>
+        </div>
+
+        <h1 id="start-title" class="game-title">100以內的進位加法</h1>
+        <p class="hero-subtitle">用直式對齊「十位」和「個位」，透過數粒積木學會滿十進一！</p>
+
+        <div class="guide-grid" aria-label="玩法介紹">
+          <div class="guide-item">
+            <span class="guide-badge guide-badge--green">1</span>
+            <div>
+              <strong>看直式進位</strong>
+              <p>先算「個位」，滿十就在十位右下角紅框記「1」。</p>
+            </div>
+          </div>
+          <div class="guide-item">
+            <span class="guide-badge guide-badge--yellow">2</span>
+            <div>
+              <strong>看數粒動畫</strong>
+              <p>個位滿 10 粒，會合體變成 1 條進到十位。</p>
+            </div>
+          </div>
+          <div class="guide-item">
+            <span class="guide-badge guide-badge--blue">3</span>
+            <div>
+              <strong>共 10 題</strong>
+              <p>答對得 1 顆星星，自己按下一題慢慢計。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-center">
+          <button type="button" id="start-btn" class="btn btn-primary btn-xl">
+            開始遊戲
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 作答頁 ==================== -->
+    <section id="screen-game" class="screen" aria-labelledby="question-heading" hidden>
+      <!-- 頂部狀態列 -->
+      <header class="hud card">
+        <div class="hud-top">
+          <div class="hud-pill hud-pill--question" id="question-counter">第 1 / 10 題</div>
+          <div class="hud-pill hud-pill--type is-carry-mode" id="carry-badge">進位加法</div>
+          <div class="hud-pill hud-pill--score" id="score-display" aria-label="目前得到 0 顆星星，共 10 顆">
+            <span class="star-rack" id="hud-star-rack" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-label="作答進度"
+          aria-valuemin="1"
+          aria-valuemax="10"
+          aria-valuenow="1"
+          id="progress-bar"
+        >
+          <div class="progress-fill" id="progress-fill" style="width: 10%;"></div>
+        </div>
+      </header>
+
+      <!-- 核心計算區：直式 + 數粒 -->
+      <div class="workspace-grid">
+        <!-- 左/上：直式算式卡 -->
+        <section class="card vertical-card" aria-labelledby="question-heading">
+          <div class="section-header">
+            <h2 id="question-heading" class="section-title">直式計算</h2>
+            <span class="horizontal-eq" id="horizontal-eq">23 + 14 = ?</span>
+          </div>
+
+          <div class="vertical-board" role="group" aria-label="直式算式">
+            <!-- 欄目標題 -->
+            <div class="v-cell v-head v-op"></div>
+            <div class="v-cell v-head v-tens-label">十<br>位</div>
+            <div class="v-cell v-head v-ones-label">個<br>位</div>
+
+            <!-- 第一列：被加數 -->
+            <div class="v-cell v-op-cell"></div>
+            <div class="v-cell v-digit v-tens-cell" id="v-tens-1">2</div>
+            <div class="v-cell v-digit v-ones-cell" id="v-ones-1">7</div>
+
+            <!-- 第二列：加號、加數與十位右下角進位紅框 -->
+            <div class="v-cell v-op-cell v-plus" aria-hidden="true">+</div>
+            <div class="v-cell v-digit v-tens-cell v-tens-carry-host">
+              <span id="v-tens-2">1</span>
+              <span id="carry-box" class="carry-box" aria-label="進位記號"></span>
+            </div>
+            <div class="v-cell v-digit v-ones-cell" id="v-ones-2">6</div>
+
+            <!-- 答案列 -->
+            <div class="v-cell v-answer-op"></div>
+            <div class="v-cell v-answer-digit" id="v-ans-tens">?</div>
+            <div class="v-cell v-answer-digit" id="v-ans-ones">?</div>
+          </div>
+        </section>
+
+        <!-- 右/下：數粒動畫演示卡 -->
+        <section class="card blocks-card" aria-labelledby="blocks-heading">
+          <div class="section-header">
+            <h2 id="blocks-heading" class="section-title">數粒積木演示</h2>
+            <button type="button" id="animate-btn" class="btn btn-secondary btn-sm">
+              ▶ 看數粒動畫
+            </button>
+          </div>
+
+          <div class="blocks-stage" id="blocks-stage">
+            <div class="place-col place-col--tens">
+              <div class="place-title place-title--tens">十位（一條 = 10）</div>
+              <div class="blocks-group" id="tens-row-1" aria-label="第一個數的十位數粒"></div>
+              <div class="blocks-divider">+</div>
+              <div class="blocks-group" id="tens-row-2" aria-label="第二個數的十位數粒"></div>
+              <div class="carry-rod-slot" id="carry-rod-slot" aria-hidden="true"></div>
+            </div>
+
+            <div class="place-col place-col--ones">
+              <div class="place-title place-title--ones">個位（一粒 = 1）</div>
+              <div class="blocks-group blocks-group--ones" id="ones-row-1" aria-label="第一個數的個位數粒"></div>
+              <div class="blocks-divider">+</div>
+              <div class="blocks-group blocks-group--ones" id="ones-row-2" aria-label="第二個數的個位數粒"></div>
+            </div>
+          </div>
+
+          <p class="blocks-caption" id="blocks-caption" aria-live="polite">
+            綠條代表十位（每條 10），黃粒代表個位（每粒 1）。按「看數粒動畫」觀看進位過程。
+          </p>
+        </section>
+      </div>
+
+      <!-- 作答選項區 -->
+      <section class="card options-card" aria-labelledby="options-heading">
+        <h2 id="options-heading" class="options-prompt">
+          請選出正確答案 <span class="keyboard-hint">（可點擊按鈕，或按鍵盤 1 至 4）</span>
+        </h2>
+
+        <div class="options-grid" id="options-grid" role="group" aria-label="答案選項">
+          <button type="button" class="option-btn" data-option-index="0">
+            <span class="option-key">1</span>
+            <span class="option-value">0</span>
+            <span class="option-mark" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="option-btn" data-option-index="1">
+            <span class="option-key">2</span>
+            <span class="option-value">0</span>
+            <span class="option-mark" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="option-btn" data-option-index="2">
+            <span class="option-key">3</span>
+            <span class="option-value">0</span>
+            <span class="option-mark" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="option-btn" data-option-index="3">
+            <span class="option-key">4</span>
+            <span class="option-value">0</span>
+            <span class="option-mark" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <!-- 作答結果回饋與下一題按鈕 -->
+        <div id="feedback-box" class="feedback-box" tabindex="-1" aria-live="polite" hidden>
+          <div class="feedback-content">
+            <span id="feedback-badge" class="feedback-badge">✓ 答對了</span>
+            <div class="feedback-text-group">
+              <p id="feedback-title" class="feedback-title"></p>
+              <p id="feedback-hint" class="feedback-hint"></p>
+            </div>
+          </div>
+          <div class="feedback-actions">
+            <button type="button" id="next-btn" class="btn btn-primary btn-lg">
+              下一題
+            </button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== 3. 結算及錯題回顧頁 ==================== -->
+    <section id="screen-result" class="screen" aria-labelledby="result-title" hidden>
+      <div class="card result-card">
+        <div class="result-illustration" aria-hidden="true">
+          <!-- 原創方塊風格獎盃／慶祝方塊插圖 -->
+          <svg viewBox="0 0 220 120" class="block-svg" role="img" aria-label="完成遊戲方塊獎盃插圖">
+            <rect x="22" y="24" width="18" height="18" rx="4" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>
+            <rect x="180" y="20" width="20" height="20" rx="4" fill="#86efac" stroke="#16a34a" stroke-width="3"/>
+            <rect x="34" y="82" width="14" height="14" rx="3" fill="#93c5fd" stroke="#2563eb" stroke-width="3"/>
+            <rect x="174" y="78" width="16" height="16" rx="3" fill="#fdba74" stroke="#ea580c" stroke-width="3"/>
+
+            <!-- 方塊獎盃 -->
+            <g transform="translate(65, 14)">
+              <rect x="0" y="12" width="16" height="28" rx="4" fill="#facc15" stroke="#0f172a" stroke-width="3"/>
+              <rect x="74" y="12" width="16" height="28" rx="4" fill="#facc15" stroke="#0f172a" stroke-width="3"/>
+              <rect x="14" y="6" width="62" height="50" rx="8" fill="#fde047" stroke="#0f172a" stroke-width="4"/>
+              <!-- 星星方塊 -->
+              <rect x="37" y="21" width="16" height="16" rx="3" fill="#f97316" stroke="#0f172a" stroke-width="3"/>
+              <!-- 底座 -->
+              <rect x="38" y="56" width="14" height="16" fill="#eab308" stroke="#0f172a" stroke-width="3"/>
+              <rect x="22" y="72" width="46" height="18" rx="5" fill="#2563eb" stroke="#0f172a" stroke-width="4"/>
+            </g>
+          </svg>
+        </div>
+
+        <h1 id="result-title" class="result-heading">完成遊戲！</h1>
+
+        <div class="score-summary-grid">
+          <div class="summary-stat summary-stat--correct">
+            <span class="summary-label">答對題數</span>
+            <strong class="summary-value"><span id="result-correct">0</span> / <span id="result-total">10</span> 題</strong>
+          </div>
+          <div class="summary-stat summary-stat--score">
+            <span class="summary-label">獲得星星</span>
+            <div class="star-rack star-rack--result" id="result-star-rack" aria-hidden="true"></div>
+            <strong class="summary-value"><span id="result-score">0</span> 顆</strong>
+          </div>
+        </div>
+
+        <!-- 10 題全對訊息 -->
+        <div id="perfect-banner" class="perfect-banner" hidden>
+          <span class="perfect-icon" aria-hidden="true">★</span>
+          <div>
+            <strong>太棒了！10 題全對！</strong>
+            <p>你已經掌握 100 以內進位加法與數粒計算，表現非常出色！</p>
+          </div>
+        </div>
+
+        <!-- 錯題回顧清單 -->
+        <div id="wrong-review-section" class="wrong-review-section" hidden>
+          <h2 class="wrong-heading" id="wrong-heading">錯題回顧</h2>
+          <div id="wrong-list" class="wrong-list"></div>
+        </div>
+
+        <div class="action-center">
+          <button type="button" id="play-again-btn" class="btn btn-primary btn-xl">
+            再玩一次
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
